@@ -211,9 +211,11 @@
     /* ── Projects ─────────────────────────────────────── */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+
+    .project-card:first-child { grid-column: 1 / -1; }
 
     .project-card {
       border: 1px solid var(--border);
@@ -534,51 +536,36 @@
   <section id="projects">
     <div class="container">
       <p class="section-label">
-        <span lang="en">Open Source Projects</span>
-        <span lang="de">Open-Source-Projekte</span>
+        <span lang="en">Selected Projects</span>
+        <span lang="de">Ausgewählte Projekte</span>
       </p>
-      <p style="color: var(--muted); margin-bottom: 28px; font-size: 0.92rem; max-width: 620px;">
-        <span lang="en">A small selection of personal projects — they reflect how I think about technology: privacy-first, self-hosted, and built to solve real problems.</span>
-        <span lang="de">Eine kleine Auswahl persönlicher Projekte — sie zeigen, wie ich über Technologie denke: Privacy-first, self-hosted und gebaut, um echte Probleme zu lösen.</span>
-      </p>
-      <div class="projects-grid" id="projects-grid" data-source="static">
+      <div class="projects-grid" id="projects-grid">
+        <div class="project-card fade-in">
+          <div class="project-name">
+            <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+            <a href="https://github.com/gerfru/Niles" target="_blank" rel="noopener">Niles</a>
+          </div>
+          <p class="project-desc" lang="en">Niles uses a local language model to help manage messages, calendars and tasks. Its evaluation framework covers 19 areas, including user control and the accuracy of action reports.</p>
+          <p class="project-desc" lang="de">Niles nutzt ein lokales Sprachmodell, um Nachrichten, Termine und Aufgaben zu verwalten. Das Prüfverfahren umfasst 19 Bereiche. Es prüft etwa, ob Niles erforderliche Bestätigungen einholt und ausgeführte Aktionen korrekt beschreibt.</p>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-name">
+            <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+            <a href="https://github.com/gerfru/qms-kit" target="_blank" rel="noopener">qms-kit</a>
+          </div>
+          <p class="project-desc" lang="en">Teams can use qms-kit to set up quality management templates based on ISO 9001 in Confluence and Jira or XWiki and Redmine. They can also export documents for SharePoint.</p>
+          <p class="project-desc" lang="de">Mit qms-kit können Teams Vorlagen für das Qualitätsmanagement nach ISO 9001 in Confluence und Jira oder XWiki und Redmine einrichten und Dokumente für SharePoint exportieren.</p>
+        </div>
 
         <div class="project-card fade-in">
           <div class="project-name">
             <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
             <a href="https://github.com/gerfru/PulseBase" target="_blank" rel="noopener">PulseBase</a>
           </div>
-          <p class="project-desc" lang="en">Privacy-first, self-hosted health dashboard that turns Garmin &amp; Libre data into ML-grade insights. FastAPI · TimescaleDB · scikit-learn · Docker. GDPR-compliant.</p>
-          <p class="project-desc" lang="de">Datenschutzorientiertes, selbst gehostetes Health-Dashboard, das Garmin- &amp; Libre-Daten in ML-Insights verwandelt. FastAPI · TimescaleDB · scikit-learn · Docker. DSGVO-konform.</p>
+          <p class="project-desc" lang="en">PulseBase brings together Garmin and FreeStyle Libre data to compare sleep, training and glucose levels over time. It explains what each metric can and cannot tell you.</p>
+          <p class="project-desc" lang="de">PulseBase führt Daten von Garmin und FreeStyle Libre zusammen. So lassen sich Schlaf, Training und Glukosewerte im Zeitverlauf vergleichen. Zu jeder Kennzahl erläutert PulseBase, welche Schlüsse sie zulässt.</p>
         </div>
-
-        <div class="project-card fade-in">
-          <div class="project-name">
-            <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
-            <a href="https://github.com/gerfru/homelab-gateway" target="_blank" rel="noopener">homelab-gateway</a>
-          </div>
-          <p class="project-desc" lang="en">Self-hosted reverse proxy, DNS, and full observability stack for Tailscale homelabs — CoreDNS, Caddy, Grafana, Prometheus, Loki, Tempo in a single Docker Compose.</p>
-          <p class="project-desc" lang="de">Selbst gehosteter Reverse-Proxy, DNS und vollständiger Observability-Stack für Tailscale-Homelabs — CoreDNS, Caddy, Grafana, Prometheus, Loki, Tempo in einem Docker Compose.</p>
-        </div>
-
-        <div class="project-card fade-in">
-          <div class="project-name">
-            <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
-            <a href="https://github.com/gerfru/Niles" target="_blank" rel="noopener">Niles</a>
-          </div>
-          <p class="project-desc" lang="en">Personal local-only AI agent — private assistant running entirely on-device with no data leaving the machine.</p>
-          <p class="project-desc" lang="de">Persönlicher, lokaler AI-Agent — privater Assistent, der vollständig auf dem eigenen Gerät läuft, ohne dass Daten das Gerät verlassen.</p>
-        </div>
-
-        <div class="project-card fade-in">
-          <div class="project-name">
-            <svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
-            <a href="https://github.com/gerfru/dev-best-practices" target="_blank" rel="noopener">dev-best-practices</a>
-          </div>
-          <p class="project-desc" lang="en">Opinionated engineering standards and Claude Code skill definitions for consistent, secure software delivery.</p>
-          <p class="project-desc" lang="de">Klare Engineering-Standards und Claude-Code-Skill-Definitionen für konsistente, sichere Softwareentwicklung.</p>
-        </div>
-
       </div>
     </div>
   </section>
@@ -622,61 +609,6 @@
       <p lang="de">„Sag mir niemals wie meine Chancen stehen." — Han Solo</p>
     </div>
   </footer>
-
-  <!-- ── Dynamic projects: fetch public repos from GitHub, keep static list as fallback ── -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var GITHUB_USER = 'gerfru';
-      var SHOWCASE_TOPIC = 'showcase'; // add this topic to a repo on GitHub to feature it here
-      var grid = document.getElementById('projects-grid');
-      if (!grid) return;
-
-      var esc = function(s) {
-        var d = document.createElement('div');
-        d.textContent = s == null ? '' : String(s);
-        return d.innerHTML;
-      };
-
-      var repoIcon = '<svg height="14" width="14" viewBox="0 0 16 16" fill="#666"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>';
-
-      var card = function(repo) {
-        var desc = repo.description ||
-          '<span lang="en">Public repository.</span><span lang="de">Öffentliches Repository.</span>';
-        var descHtml = repo.description ? esc(repo.description) : desc;
-        return '<div class="project-card fade-in">' +
-                 '<div class="project-name">' + repoIcon +
-                   '<a href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">' + esc(repo.name) + '</a>' +
-                 '</div>' +
-                 '<p class="project-desc">' + descHtml + '</p>' +
-               '</div>';
-      };
-
-      fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=100', {
-        headers: { 'Accept': 'application/vnd.github+json' }
-      })
-        .then(function(res) {
-          if (!res.ok) throw new Error('GitHub API responded ' + res.status);
-          return res.json();
-        })
-        .then(function(repos) {
-          if (!Array.isArray(repos)) throw new Error('Unexpected API response');
-          var visible = repos.filter(function(r) {
-            return !r.fork && !r.archived &&
-              (r.topics || []).indexOf(SHOWCASE_TOPIC) !== -1;
-          });
-          if (!visible.length) throw new Error('No repositories tagged "' + SHOWCASE_TOPIC + '"');
-          visible.sort(function(a, b) {
-            return new Date(b.updated_at) - new Date(a.updated_at);
-          });
-          grid.innerHTML = visible.map(card).join('');
-          grid.setAttribute('data-source', 'github');
-        })
-        .catch(function(err) {
-          // Keep the curated static list already in the DOM as fallback.
-          console.warn('Projects: GitHub fetch failed, using static fallback —', err.message);
-        });
-    });
-  </script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
